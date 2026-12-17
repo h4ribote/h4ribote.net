@@ -1,0 +1,306 @@
+/* Shared dark theme: every page draws a drifting blue and purple glow behind its content. */
+:root {
+    --bg: #0a0b1e;
+    --fg: #eceefe;
+    --muted: #a9aed0;
+    --line: rgba(255, 255, 255, 0.16);
+    --panel: rgba(255, 255, 255, 0.04);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    color-scheme: dark;
+    background: var(--bg);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--fg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+a {
+    color: inherit;
+}
+
+a:hover {
+    opacity: 0.75;
+}
+
+/* The glow sits behind the page body, so only html carries the solid background colour. */
+.glow {
+    position: fixed;
+    inset: -20%;
+    z-index: -1;
+    pointer-events: none;
+    filter: blur(40px);
+    background:
+        radial-gradient(closest-side at 25% 30%, rgba(56, 92, 255, 0.55), transparent),
+        radial-gradient(closest-side at 75% 65%, rgba(140, 64, 255, 0.5), transparent),
+        radial-gradient(closest-side at 55% 15%, rgba(40, 150, 255, 0.3), transparent);
+    animation: drift 20s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+    from { transform: translate(-6%, -4%) rotate(0deg) scale(1); }
+    to { transform: translate(6%, 5%) rotate(25deg) scale(1.15); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .glow {
+        animation: none;
+    }
+}
+
+/* Top page */
+.home {
+    padding: 96px 24px 32px;
+    font-family: 'JetBrains Mono', 'Noto Sans JP', monospace;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.home a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.home main {
+    width: 100%;
+    max-width: 600px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.home h1 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.home section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.home h2 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+}
+
+.home p {
+    margin: 0;
+}
+
+.home ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.home li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+}
+
+.home li > * {
+    padding: 8px 0;
+}
+
+.home .label {
+    width: 88px;
+    color: var(--muted);
+}
+
+.home .work {
+    width: 120px;
+}
+
+.home .note {
+    flex: 1;
+    min-width: 0;
+    color: var(--muted);
+}
+
+.site-footer {
+    width: 100%;
+    max-width: 728px;
+    margin-top: 64px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.banner {
+    display: block;
+    width: 100%;
+}
+
+.banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 20px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* Legal pages */
+.legal {
+    padding: 32px 24px;
+    font-family: 'Inter', 'Noto Sans JP', sans-serif;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.legal .glow {
+    opacity: 0.6;
+}
+
+.legal a {
+    text-decoration: none;
+}
+
+.legal a.u {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.legal .wrap {
+    width: 100%;
+    max-width: 680px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+}
+
+.legal header {
+    min-height: 44px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 20px;
+}
+
+.legal .brand {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.legal nav {
+    display: flex;
+    gap: 20px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.legal nav [aria-current="page"] {
+    color: var(--fg);
+}
+
+.legal main {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.legal .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.legal .crumb {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.legal h1 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.legal section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.legal h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.legal p,
+.legal ol,
+.legal ul {
+    margin: 0;
+}
+
+.legal ol,
+.legal ul {
+    padding-left: 1.5em;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.legal ul.sub {
+    margin-top: 4px;
+    list-style: disc;
+}
+
+.legal .related {
+    gap: 12px;
+    padding: 20px 24px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel);
+}
+
+.legal .related ul {
+    padding: 0;
+    list-style: none;
+}
+
+.legal .enacted {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.legal footer {
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    font-size: 12px;
+    color: var(--muted);
+}

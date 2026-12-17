@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pigeonium - 中央集権型通貨システム</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Arial', sans-serif;
+        }
+        .hero {
+            background: linear-gradient(135deg, #007bff, #6610f2);
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+        }
+        .section {
+            padding: 4rem 0;
+        }
+        .card {
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+        }
+        .navbar-brand img {
+            height: 40px;
+        }
+        footer {
+            background-color: #343a40;
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="https://via.placeholder.com/40" alt="Pigeonium Logo"> Pigeonium
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#overview">概要</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">特徴</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#usecases">ユースケース</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contribute">コントリビューション</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Pigeonium</h1>
+            <p class="lead fs-4">シンプルでパワフルな中央集権型通貨システム。Pigeonトークンとスマートコントラクトで新たな可能性を。</p>
+            <a href="https://github.com/pigeonium" class="btn btn-light btn-lg mt-3">GitHubで詳細を見る</a>
+        </div>
+    </section>
+
+    <!-- Overview Section -->
+    <section id="overview" class="section">
+        <div class="container">
+            <h2 class="text-center mb-4">Pigeoniumとは</h2>
+            <p class="lead text-center">Pigeoniumは、中央集権型の軽量な通貨システムです。基軸通貨「Pigeon」を中心に、ECDSAベースのアドレス生成と簡易的なスマートコントラクトを提供します。開発者やビジネスが簡単に通貨やコントラクトを活用できるように設計されています。</p>
+            <p class="text-center">シンプルなAPIとMySQLバックエンドにより、高速かつ安全なトランザクション処理を実現。ブロックチェーン技術の複雑さを排除し、直感的な操作性を重視しています。</p>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section bg-light">
+        <div class="container">
+            <h2 class="text-center mb-4">主な特徴</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">中央集権型アーキテクチャ</h5>
+                            <p class="card-text">管理者署名による高速で安全なトランザクション検証。信頼性と効率性を両立。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">基軸通貨「Pigeon」</h5>
+                            <p class="card-text">初期供給量1,000,000単位のネイティブトークン。カスタム通貨の作成も可能。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">スマートコントラクト</h5>
+                            <p class="card-text">Pythonライクなスクリプトで、送金、トークン発行、投票などを簡単に実装。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">ECDSAアドレス</h5>
+                            <p class="card-text">NIST256p曲線を使用した安全なウォレット生成。暗号学的セキュリティを確保。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">MySQLバックエンド</h5>
+                            <p class="card-text">トランザクション、残高、コントラクトデータを効率的に管理。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">FastAPIサーバー</h5>
+                            <p class="card-text">直感的なREST APIで、トランザクションやコントラクトを簡単に操作。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases Section -->
+    <section id="usecases" class="section">
+        <div class="container">
+            <h2 class="text-center mb-4">ユースケース</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">デジタル決済システム</h5>
+                            <p class="card-text">Pigeonトークンを使用した高速な送金処理。手数料を徴収する送金コントラクトで、効率的な決済を実現。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">トークンエコノミー</h5>
+                            <p class="card-text">独自トークンを作成し、Pigeonで購入可能なトークンセールを実施。ゲームやプラットフォーム内通貨に活用。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">ガバナンス投票</h5>
+                            <p class="card-text">Pigeonを支払って投票するコントラクトを構築。コミュニティの意思決定やアンケートに利用。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">資産管理</h5>
+                            <p class="card-text">カスタム通貨やコントラクトで、デジタル資産の管理や取引を効率化。企業向けの内部通貨システムにも対応。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contribute Section -->
+    <section id="contribute" class="section bg-light">
+        <div class="container">
+            <h2 class="text-center mb-4">コントリビューション</h2>
+            <p class="lead text-center">Pigeoniumはオープンソースプロジェクトです。以下の方法でプロジェクトをさらに良くしましょう！</p>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item">バグ報告や機能提案を<a href="https://github.com/pigeonium/pigeonium/issues">Issues</a>に投稿。</li>
+                <li class="list-group-item">プルリクエストを送信してコードやドキュメントを改善。</li>
+                <li class="list-group-item">ユースケースやコントラクトのアイデアを共有。</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2025 h4ribote. </p>
+            <p><a href="https://discord.gg/rqpSGFSRUH">discordサーバーに参加</a></p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
